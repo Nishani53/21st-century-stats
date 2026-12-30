@@ -10,12 +10,12 @@
    "most forest?"
   ],
   "head": "Who grew the most forest?",
-  "unit": "extra forest since 1990, as a share of the country's land",
+  "unit": "extra forest since 2000, as a share of the country's land",
   "fmt": "pts",
   "had": "had",
   "of": "of its land under forest",
   "next": "Which country should we look at next?",
-  "since": 1990,
+  "since": 2000,
   "change": true,
   "by": "FAO / World Bank",
   "note": "Forest = natural and planted trees"
@@ -146,26 +146,6 @@
   "wild": true
  },
  {
-  "id": "electricity-access",
-  "cat": "energy",
-  "src": "wb",
-  "code": "EG.ELC.ACCS.ZS",
-  "ask": "Which country brought electric light to the most people?",
-  "big": [
-   "Who switched on",
-   "the lights?"
-  ],
-  "head": "Who switched on the lights?",
-  "unit": "extra share of people with electricity since 2000",
-  "fmt": "pts",
-  "had": "had",
-  "of": "of its people connected to electricity",
-  "next": "Do you remember life without electricity?",
-  "since": 2000,
-  "change": true,
-  "by": "World Bank"
- },
- {
   "id": "life-expectancy",
   "cat": "people",
   "src": "wb",
@@ -250,28 +230,6 @@
   "note": "Countries with over 1 million people"
  },
  {
-  "id": "cities",
-  "cat": "people",
-  "src": "wb",
-  "code": "SP.URB.TOTL.IN.ZS",
-  "ask": "Which country moved to the city the fastest?",
-  "big": [
-   "Who moved",
-   "to the city?"
-  ],
-  "head": "Who moved to the city?",
-  "unit": "extra share of people living in cities since 1990",
-  "fmt": "pts",
-  "had": "had",
-  "of": "of its people in cities",
-  "next": "City or village: where would you live?",
-  "since": 1990,
-  "change": true,
-  "by": "UN / World Bank",
-  "min_pop": 1,
-  "note": "Countries with over 1 million people"
- },
- {
   "id": "internet",
   "cat": "tech",
   "src": "wb",
@@ -340,7 +298,7 @@
   "cat": "tech",
   "src": "wb",
   "code": "IP.PAT.RESD",
-  "ask": "Which country has the most inventors?",
+  "ask": "Which country sends in the most new inventions?",
   "big": [
    "Who invents",
    "the most?"
@@ -380,10 +338,10 @@
   "cat": "money",
   "src": "wb",
   "code": "NY.GDP.PCAP.PP.KD",
-  "ask": "Which big country grew rich the fastest?",
+  "ask": "Which big country has the highest income?",
   "big": [
-   "Who got richer",
-   "the fastest?"
+   "The richest",
+   "big country?"
   ],
   "head": "Income per person",
   "unit": "GDP per person, adjusted for prices",
@@ -459,13 +417,14 @@
   "next": "Coffee or tea?",
   "since": 1970,
   "by": "FAO / Our World in Data",
-  "wild": true
+  "wild": true,
+  "word": "coffee"
  },
  {
   "id": "tea",
   "cat": "food",
   "src": "owid",
-  "code": "tea-production",
+  "code": "global-food",
   "ask": "Which country grows the most tea?",
   "big": [
    "Who grows",
@@ -479,7 +438,9 @@
   "next": "How do you drink your tea?",
   "since": 1970,
   "by": "FAO / Our World in Data",
-  "wild": true
+  "wild": true,
+  "word": "tea",
+  "more": "&item=tea&metric=production&per_capita=false&unit=tonnes"
  },
  {
   "id": "bananas",
@@ -499,7 +460,8 @@
   "next": "How many bananas do you eat in a week?",
   "since": 1970,
   "by": "FAO / Our World in Data",
-  "wild": true
+  "wild": true,
+  "word": "banana"
  },
  {
   "id": "rice",
@@ -519,7 +481,8 @@
   "next": "How often do you eat rice?",
   "since": 1970,
   "by": "FAO / Our World in Data",
-  "wild": true
+  "wild": true,
+  "word": "rice"
  },
  {
   "id": "potatoes",
@@ -539,7 +502,8 @@
   "next": "Fried, boiled or mashed?",
   "since": 1970,
   "by": "FAO / Our World in Data",
-  "wild": true
+  "wild": true,
+  "word": "potato"
  },
  {
   "id": "cocoa",
@@ -559,7 +523,8 @@
   "next": "Dark, milk or white?",
   "since": 1970,
   "by": "FAO / Our World in Data",
-  "wild": true
+  "wild": true,
+  "word": "cocoa"
  },
  {
   "id": "apples",
@@ -579,7 +544,8 @@
   "next": "Red or green?",
   "since": 1970,
   "by": "FAO / Our World in Data",
-  "wild": true
+  "wild": true,
+  "word": "apple"
  },
  {
   "id": "tomatoes",
@@ -599,7 +565,8 @@
   "next": "Is a tomato a fruit or a vegetable?",
   "since": 1970,
   "by": "FAO / Our World in Data",
-  "wild": true
+  "wild": true,
+  "word": "tomato"
  },
  {
   "id": "oranges",
@@ -619,7 +586,8 @@
   "next": "Do you eat them or drink them?",
   "since": 1970,
   "by": "FAO / Our World in Data",
-  "wild": true
+  "wild": true,
+  "word": "orange"
  },
  {
   "id": "avocados",
@@ -639,7 +607,8 @@
   "next": "Do you like avocado?",
   "since": 1970,
   "by": "FAO / Our World in Data",
-  "wild": true
+  "wild": true,
+  "word": "avocado"
  },
  {
   "id": "wheat",
@@ -659,7 +628,8 @@
   "next": "What bread do you eat?",
   "since": 1970,
   "by": "FAO / Our World in Data",
-  "wild": true
+  "wild": true,
+  "word": "wheat"
  },
  {
   "id": "fish-farms",

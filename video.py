@@ -228,8 +228,9 @@ def race(im, ep, S, i, s, t):
     x0, x1, y0, step = 60, 930, 318, 97; light = s.get("light"); k = clamp((t - s["t0"]) / .3) if light else 0; low = blend(L_[0], L_[1], .4)
     for j in sorted(range(len(C)), key=lambda j: -P[j][i]):
         c, p, v = C[j], P[j][i], M[j][i]
-        if p > 9.7 or v < -1e14: continue
-        v = max(0, v); y = y0 + p * step; a = clamp((9.7 - p) / .5); dim = 1 - .62 * k * (c not in (light or [])); show = "?" if c == ep["hidden"] else c
+        last = ep["show"] - .3
+        if p > last or v < -1e14: continue
+        v = max(0, v); y = y0 + p * step; a = clamp((last - p) / .5); dim = 1 - .62 * k * (c not in (light or [])); show = "?" if c == ep["hidden"] else c
         mix = lambda q: tuple(int(b + (x - b) * dim * a) for x, b in zip(q, low))
         L = x0 + 84 + (x1 - x0 - 84 - 170) * v / max(top[i], ep.get("floor", 1e-9)); d.rounded_rectangle((x0 + 40, y - 37, max(L, x0 + 100), y + 37), 18, fill=mix(color(show))); L = max(L, x0 + 100)
         paste(im, flag(show, 88), x0 + 42, y, 1, max(.35, dim) * a); n = "???" if show == "?" else ep["names"][c]; g = font("Big", 43); nw = d.textlength(n, font=g); inside = L - x0 - 112 > nw; tx = x0 + 100 if inside else L + 18

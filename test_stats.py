@@ -24,7 +24,8 @@ class Data(unittest.TestCase):
 
     def test_our_world_in_data_file(self):
         text = "Entity,Code,Year,Coffee - tonnes\nBrazil,BRA,2000,5\nWorld,OWID_WRL,2000,9\nAsia,,2000,3\nBrazil,BRA,2001,\n"
-        self.assertEqual(data.table(text, "", "", None), {"br": {2000: 5.0}})
+        self.assertEqual(data.table(text, "", "", None, "coffee"), {"br": {2000: 5.0}})
+        with self.assertRaises(Hold): data.table(text, "", "", None, "tea")
         with self.assertRaises(Hold): data.table("Entity,Code,Year,a,b\nBrazil,BRA,2000,5,6\n", "", "", None)
 
     def test_football_counts(self):
@@ -42,6 +43,14 @@ class Data(unittest.TestCase):
         with self.assertRaises(Hold): data.clean(BASE, dict(list(raw(rise).items())[:8]), None, DAY)       # too few countries
         r = raw(rise); r[CS[3][1]] = {y: v for y, v in r[CS[3][1]].items() if y < 2024}
         with self.assertRaises(Hold): data.clean(BASE, r, None, DAY)                             # the leader has no new number
+
+    def test_a_late_giant_moves_the_start(self):
+        r = raw(rise); c = CS[3][1]; r[c] = {y: v + 20 for y, v in r[c].items() if y >= 2006}; self.assertEqual(data.clean(dict(BASE, wild=True), {k: {y: x * .8 for y, x in v.items()} for k, v in r.items()}, None, DAY)["years"][0], 2006)
+
+    def test_a_strange_number_low_down_only_shortens_the_list(self):
+        r = raw(rise); top = data.clean(BASE, r, None, DAY)["top"]; c = top[8]
+        for y in range(2000, 2015): r[c][y] -= 12
+        d = data.clean(BASE, r, None, DAY); self.assertEqual((d["show"], d["top"]), (8, top[:8]))
 
     def test_missing_years_are_said(self):
         r = raw(rise); c = CS[3][1]; del r[c][2010]; d = data.clean(BASE, r, None, DAY); self.assertTrue(d["gaps"]); self.assertAlmostEqual(d["data"][c][10], rise(3, 2010)); self.assertIn("straight line", story.tell(BASE, d, "race", {}, 1)["small"])
@@ -88,11 +97,11 @@ class Robot(unittest.TestCase):
 
     def test_a_year_without_boredom(self):
         T, done = run.load("topics.json", []), []
-        for _ in range(104): t, k = run.order(T, done)[0]; done.append({"id": t["id"], "kind": k, "cat": t["cat"]})
-        self.assertTrue(all(a["cat"] != b["cat"] for a, b in zip(done, done[1:]))); self.assertEqual(len({(d["id"], d["kind"]) for d in done}), 104); self.assertGreaterEqual(len({d["id"] for d in done[:35]}), 33)
+        for _ in range(90): t, k = run.order(T, done)[0]; done.append({"id": t["id"], "kind": k, "cat": t["cat"]})
+        self.assertTrue(all(a["cat"] != b["cat"] for a, b in zip(done, done[1:]))); self.assertEqual(len({(d["id"], d["kind"]) for d in done}), 90); self.assertGreaterEqual(len({d["id"] for d in done[:33]}), 30)
 
     def test_upload_and_no_second_one(self):
-        ep = {"id": "tea", "kind": "race", "cat": "food", "title": "T", "note": "", "small": "s", "script": [{"say": "a"}] * 4}; t = next(x for x in run.load("topics.json", []) if x["id"] == "tea")
+        ep = {"id": "tea", "kind": "race", "cat": "food", "title": "T", "top": ["cn"], "note": "", "small": "s", "script": [{"say": "a"}] * 4}; t = next(x for x in run.load("topics.json", []) if x["id"] == "tea")
         post = [self.answer(js={"access_token": "A"}), self.answer(js={"access_token": "A"}), self.answer(Location="http://up"), self.answer(403, {"error": {"message": "no", "errors": [{"reason": "forbidden"}]}})]
         with mock.patch.dict(os.environ, self.ENV), mock.patch.object(run, "make", return_value=(ep, t, 50)), mock.patch.object(run.time, "sleep"), mock.patch.object(run.requests, "post", side_effect=post) as p, mock.patch.object(run.requests, "put", side_effect=[run.requests.ConnectionError("x"), self.answer(308, Range="bytes=0-499"), self.answer(201, {"id": "V1"})]) as u, mock.patch("builtins.print") as said:
             self.assertEqual(run.post(self.NOW), 0); self.assertEqual(len(u.call_args.kwargs["data"]), 500); self.assertEqual(p.call_args_list[2].kwargs["json"]["status"]["privacyStatus"], "public")

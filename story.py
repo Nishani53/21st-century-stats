@@ -24,6 +24,8 @@ def short(v: float, f: str) -> str:
 def words(v: float, f: str) -> str:
     """for the voice and the captions"""
     if f in ("pct", "pts"): return f"{abs(v):.0f}%" if abs(v) >= 2 else f"{abs(v):.1f}%"
+    if 0 < v < .05: return "almost zero"
+    if f == "num" and v < 10: return f"{v:.1f}".removesuffix(".0")
     if f in ("num1", "add1"): return f"{v:,.0f}" if v >= 100 else f"{v:.1f}".removesuffix(".0")
     if f == "times": return f"{v:.1f}".removesuffix(".0") + " times"
     d = "$" if f in ("usd", "busd") else ""
@@ -80,7 +82,7 @@ def then_now(t, d, c, lead=""):
 def nepal(t, d):
     if "np" not in d["data"] or d["top"][0] == "np": return []
     b = [v for v in d["base"]["np"] if v is not None]; f = level(t); a, z = words(b[0], f), words(b[-1], f)
-    if a == z or b[-1] <= 0 or z in ("0", "0%", "0.1", "0.1%"): return []
+    if a == z or b[-1] <= 0 or z in ("0", "0%", "0.1", "0.1%", "almost zero"): return []
     r = ranks(d, -1)
     place = f" That is number {r['np']} of {len(r)} countries." if r["np"] <= 60 else ""
     i = next(k for k, v in enumerate(d["base"]["np"]) if v is not None)
@@ -126,7 +128,7 @@ def race(t, d, rnd, hidden=False):
         plan.append((n * .22, f"First clue: our mystery country is in {where}." if where else "First clue: watch the question mark.", dict(light=[W])))
     if X:
         plan.append((mid, f"Keep an eye on {the(X)}. In {Y[mid]}, it is only number {rm[X]}.", dict(card=X, at=mid)))
-    elif not hidden and len(d["top"]) > 3:
+    elif not hidden and not changes and len(d["top"]) > 3:
         plan.append((mid, f"Behind the leader, {the(d['top'][1])} and {the(d['top'][2])} are fighting for second place.", dict(light=d["top"][1:3])))
     if hidden:
         plan.append((n * .6, f"Last clue: its name starts with the letter {N[W][0]}.", dict(light=[W])))
@@ -142,7 +144,7 @@ def race(t, d, rnd, hidden=False):
     for k in range(1, len(plan)):                          # every sentence needs a little time on the clock
         plan[k] = (min(n - 1, max(plan[k][0], plan[k - 1][0] + n * .02)),) + plan[k][1:]
     if plan[-1][0] < n - 1:
-        plan.append((n - 1, f"This is the top ten in {Y[-1]}.", {}))
+        plan.append((n - 1, f"This is the top {ONES[d['show']]} in {Y[-1]}.", {}))
     s += [dict(to=float(p[0]), say=p[1], **p[2]) for p in plan]
     if hidden:
         s.append(dict(scene="reveal", who=W, say=f"Did you guess it? It is... {the(W)}!", hit=True))
@@ -152,7 +154,7 @@ def race(t, d, rnd, hidden=False):
 def pair(t, d, people):
     """two well-known countries with the same start and very different ends; both of them grew"""
     if t.get("count") or t.get("change") or t.get("ratio") or t["id"] in ("babies", "economy", "population"): return None
-    ok = [c for c, v in d["base"].items() if c not in QUIET and v[0] and v[-1] > v[0] * 1.15 and people.get(c) and people[c][max(people[c])] > 15e6]
+    ok = [c for c, v in d["base"].items() if c not in QUIET and v[0] and v[-1] > v[0] * (1.15 if t["fmt"] == "pct" else 1.5) and people.get(c) and people[c][max(people[c])] > 15e6]
     best = None
     for a in ok:
         for b in ok:
@@ -189,4 +191,4 @@ def tell(t: dict, d: dict, kind: str, people: dict, seed: int) -> dict | None:
     title = {"race": t["ask"], "mystery": f"Guess the country! {t['ask']}", "duel": ""}[kind]
     if kind == "duel": a, b = s[0]["duo"]; title = f"{N[a]} vs {N[b]}: {t['head'].rstrip('?')}"
     return {"id": t["id"], "kind": kind, "cat": t["cat"], "big": t["big"], "head": t["head"], "unit": t["unit"], "fmt": t["fmt"], "level": level(t), "source": t["by"], "note": t.get("note", ""), "small": small,
-            "title": title, "names": N, "years": Y, "data": d["data"], "base": d["base"], "top": d["top"], "hidden": d["top"][0] if kind == "mystery" else None, "script": s}
+            "title": title, "names": N, "years": Y, "data": d["data"], "base": d["base"], "top": d["top"], "show": d["show"], "hidden": d["top"][0] if kind == "mystery" else None, "script": s}

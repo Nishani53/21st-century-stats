@@ -50,13 +50,15 @@ def world_bank(code: str) -> dict:
         page += 1
 
 
-def table(text: str, code: str, year: str, column: str | None) -> dict:
+def table(text: str, code: str, year: str, column: str | None, word: str = "") -> dict:
     out, rows = {}, csv.DictReader(io.StringIO(text))
     if column is None:                                     # an Our World in Data chart: name, code, year, one column of numbers
         extra = [c for c in rows.fieldnames or [] if c.lower() not in ("entity", "code", "year", "time") and "region" not in c.lower() and "annotation" not in c.lower()]
         if len(extra) != 1:
             raise Hold(f"the file has {len(extra)} columns of numbers")
         column = extra[0]
+        if word not in column.lower():                     # the site may answer with another chart: bananas must be bananas
+            raise Hold(f"expected {word}, but the file has '{column[:60]}'")
         code, year = next(c for c in rows.fieldnames if c.lower() == "code"), next(c for c in rows.fieldnames if c.lower() == "year")
     for r in rows:
         c = LANDS["iso3"].get(r[code])
@@ -94,7 +96,7 @@ def load(topic: dict, today: date) -> dict:
     if s == "energy":
         return table(get(ENERGY), "iso_code", "year", code)
     if s == "owid":
-        return table(get(f"https://ourworldindata.org/grapher/{code}.csv?v=1&csvType=full&useColumnShortNames=false"), "", "", None)
+        return table(get(f"https://ourworldindata.org/grapher/{code}.csv?v=1&csvType=full&useColumnShortNames=false{topic.get('more', '')}"), "", "", None, topic["word"])
     return football(code, topic["since"], today)
 
 
@@ -111,7 +113,12 @@ def clean(topic: dict, raw: dict, people: dict | None, today: date) -> dict:
     end = next((y for y in range(newest, newest - 6, -1) if have(y) >= .85 * have(newest - 5)), None)
     if not end or end < today.year - 6:
         raise Hold(f"the numbers are too old ({newest})")
-    start = next((y for y in range(topic["since"], end) if sum(1 for v in raw.values() if min(v) <= y) >= .7 * len(raw)), None)
+    start = next((y for y in range(topic["since"], end) if sum(1 for v in raw.values() if min(v) <= y) >= .5 * len(raw)), None)
+    fixed = topic.get("change") or topic.get("ratio") or topic.get("count")
+    while start is not None and not fixed:                 # a big country that joins later (such as Russia in 1992) means that the first years were not complete
+        late = [min(v) for v in raw.values() if start < min(v) < end and v[min(v)] >= sorted((x.get(min(v), 0) for x in raw.values()), reverse=True)[4]]
+        if not late: break
+        start = max(late)
     if start is None or end - start < 12:
         raise Hold("too few years")
     if (topic.get("change") or topic.get("ratio")) and start != topic["since"]:
@@ -153,7 +160,8 @@ def clean(topic: dict, raw: dict, people: dict | None, today: date) -> dict:
     top = sorted(data, key=lambda c: -(data[c][-1] or 0))[:10]
 
     # sudden jumps in the countries people will see
-    for c in top:
+    show = 10
+    for place, c in enumerate(top):
         v = base[c]
         for i in range(1, len(v)):
             a, b = v[i - 1], v[i]
@@ -161,7 +169,9 @@ def clean(topic: dict, raw: dict, people: dict | None, today: date) -> dict:
                 continue
             big = max(x for x in v if x is not None)
             if max(a, b) > .15 * big and (b > 6 * a or a > 6 * b):
-                raise Hold(f"{LANDS['names'][c]} jumps from {a:g} to {b:g} in {start + i}")
-            if not topic.get("wild") and topic["fmt"] in ("pct", "pts") and abs(b - a) > (12 if topic["id"] == "electricity-access" else 6):
-                raise Hold(f"{LANDS['names'][c]} jumps from {a:.1f}% to {b:.1f}% in {start + i}")
-    return {"years": list(range(start, end + 1)), "data": data, "base": base, "gaps": bool(gaps & set(top)), "top": top}
+                show = min(show, place); why = f"{LANDS['names'][c]} jumps from {a:g} to {b:g} in {start + i}"
+            if not topic.get("wild") and topic["fmt"] in ("pct", "pts") and abs(b - a) > 5:
+                show = min(show, place); why = f"{LANDS['names'][c]} jumps from {a:.1f}% to {b:.1f}% in {start + i}"
+    if show < 7:                                           # a strange number near the top: hold it. Lower down: show only the places above it.
+        raise Hold(why)
+    return {"years": list(range(start, end + 1)), "data": data, "base": base, "gaps": bool(gaps & set(top[:show])), "top": top[:show], "show": show}

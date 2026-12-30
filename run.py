@@ -118,6 +118,8 @@ def make(want: str, kind: str, today: date, done: list):
             if not ep: continue
         except Hold as e:
             bad.add(t["id"]); held.append(f"{t['id']}: {e}"); print("held back,", held[-1]); continue
+        if k == "mystery" and not want and ep["hidden"] in [d.get("winner") for d in done if d["kind"] == "mystery"][-6:]:
+            continue                                       # the same answer again would be too easy
         print(f"making: {ep['title']} [{k}]")
         n = video.make(ep, str(HERE / "video.mp4"), len(done) + 1)
         if not 20 <= n <= 175: print(f"  {n:.0f} seconds is not right for a Short"); continue
@@ -136,7 +138,7 @@ def post(now: datetime, privacy: str = "") -> int:
     token()                                                # do the keys work? ask before the long work
     ep, t, n = make("", "", now.date(), [d for d in done if d["privacy"] == "public"])
     vid = upload(HERE / "video.mp4", ep["title"], describe(ep, t), ["statistics", "data", "countries", "world", t["cat"], "nepal"], mode, HERE / "cover.jpg")
-    save("posted.json", done + [{"time": now.isoformat(timespec="seconds"), "id": ep["id"], "kind": ep["kind"], "cat": ep["cat"], "title": ep["title"], "video": f"https://youtu.be/{vid}", "privacy": mode, "seconds": round(n)}])
+    save("posted.json", done + [{"time": now.isoformat(timespec="seconds"), "id": ep["id"], "kind": ep["kind"], "cat": ep["cat"], "winner": ep["top"][0], "title": ep["title"], "video": f"https://youtu.be/{vid}", "privacy": mode, "seconds": round(n)}])
     print(f"Uploaded ({mode}): {ep['title']} https://youtu.be/{vid}")
     return 0
 
