@@ -1,0 +1,4 @@
+requests>=2.32
+numpy>=2
+pillow>=11
+kokoro-onnx==0.7.0
