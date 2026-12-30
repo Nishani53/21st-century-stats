@@ -1,1 +1,13 @@
-[]
+[
+ {
+  "time": "2026-12-30T21:05:40+00:00",
+  "id": "forest-growth",
+  "kind": "race",
+  "cat": "nature",
+  "winner": "cu",
+  "title": "Which country has grown the most forest, for its size?",
+  "video": "https://youtu.be/exVYWS4nDi0",
+  "privacy": "private",
+  "seconds": 40
+ }
+]
