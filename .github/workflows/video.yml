@@ -92,6 +92,17 @@ jobs:
           git commit -m "Weekly videos: $WHAT"
           for i in 1 2 3; do git push && exit 0; git pull --rebase || true; sleep 10; done
           exit 1
+      - name: A copy for The Better Nepal
+        if: env.WHAT == 'post' || env.WHAT == 'public'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f video.mp4 ] || exit 0
+          id=$(python -c "import json; v = json.load(open('posted.json'))[-1]; print(v['video'].rsplit('/', 1)[-1] if v['privacy'] == 'public' else '')")
+          [ -n "$id" ] || exit 0
+          gh release view videos -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create videos -R "$GITHUB_REPOSITORY" --title "Videos" --notes "A copy of every public video."
+          cp video.mp4 "./$id.mp4"
+          gh release upload videos "./$id.mp4" --clobber -R "$GITHUB_REPOSITORY"
       - name: Keep the schedule alive
         continue-on-error: true
         env:
