@@ -51,6 +51,12 @@ def describe(ep: dict, t: dict) -> str:
                       f"#21stCenturyStats #data #statistics {TAGS[t['cat']]} #shorts"])
 
 
+def for_facebook(ep: dict, t: dict, link: str) -> str:
+    """The words for The Better Nepal, which shares the video one day later."""
+    return "\n\n".join([f"📊 {ep['title']}", ("Watch to the end for the answer! " if ep["kind"] == "mystery" else "") + f"{t['next']} 👇", "With love from Nepal 🇳🇵",
+                        f"#Data #DidYouKnow {' '.join('#' + w[1:].capitalize() for w in TAGS[t['cat']].split())} #TheBetterNepal #Nepal", f"Source: {t['by']}\nVideo: 21st Century Stats, {link}"])
+
+
 # ---------- YouTube ----------
 def token() -> str:
     r = requests.post("https://oauth2.googleapis.com/token", timeout=60, data={"client_id": os.environ["YT_CLIENT_ID"].strip(), "client_secret": os.environ["YT_CLIENT_SECRET"].strip(), "refresh_token": os.environ["YT_REFRESH_TOKEN"].strip(), "grant_type": "refresh_token"})
@@ -138,7 +144,7 @@ def post(now: datetime, privacy: str = "") -> int:
     token()                                                # do the keys work? ask before the long work
     ep, t, n = make("", "", now.date(), [d for d in done if d["privacy"] == "public"])
     vid = upload(HERE / "video.mp4", ep["title"], describe(ep, t), ["statistics", "data", "countries", "world", t["cat"], "nepal"], mode, HERE / "cover.jpg")
-    save("posted.json", done + [{"time": now.isoformat(timespec="seconds"), "id": ep["id"], "kind": ep["kind"], "cat": ep["cat"], "winner": ep["top"][0], "title": ep["title"], "video": f"https://youtu.be/{vid}", "privacy": mode, "seconds": round(n)}])
+    save("posted.json", done + [{"time": now.isoformat(timespec="seconds"), "id": ep["id"], "kind": ep["kind"], "cat": ep["cat"], "winner": ep["top"][0], "title": ep["title"], "video": f"https://youtu.be/{vid}", "privacy": mode, "seconds": round(n), "text": for_facebook(ep, t, f"https://youtu.be/{vid}")}])
     print(f"Uploaded ({mode}): {ep['title']} https://youtu.be/{vid}")
     return 0
 
