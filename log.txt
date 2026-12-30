@@ -1,16 +1,14 @@
-HOLD  forest-growth: Bhutan jumps from 54.3% to 64.0% in 1994
+OK    forest-growth
 OK    forest-share
 OK    renewable-power
 OK    solar
 OK    wind
 OK    hydro
 OK    electricity-person
-HOLD  electricity-access: Afghanistan jumps from 43.2% to 69.1% in 2012
 OK    life-expectancy
 OK    life-gained
 OK    population
 OK    babies
-OK    cities
 OK    internet
 OK    mobiles
 OK    science
@@ -19,16 +17,16 @@ OK    air-travel
 OK    income
 OK    economy
 OK    income-growth
-HOLD  coffee: Central African Rep. jumps from 9989.67 to 89979.4 in 2018
+OK    coffee
 HOLD  tea: the source does not answer (answer 404)
 OK    bananas
 OK    rice
 OK    potatoes
-HOLD  cocoa: Sierra Leone jumps from 12079.9 to 93749.6 in 2024
+OK    cocoa
 OK    apples
 OK    tomatoes
 OK    oranges
-HOLD  avocados: too few years
+OK    avocados
 OK    wheat
 OK    fish-farms
 OK    football-wins
