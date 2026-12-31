@@ -106,7 +106,12 @@ class Robot(unittest.TestCase):
         with mock.patch.dict(os.environ, self.ENV), mock.patch.object(run, "make", return_value=(ep, t, 50)), mock.patch.object(run.time, "sleep"), mock.patch.object(run.requests, "post", side_effect=post) as p, mock.patch.object(run.requests, "put", side_effect=[run.requests.ConnectionError("x"), self.answer(308, Range="bytes=0-499"), self.answer(201, {"id": "V1"})]) as u, mock.patch("builtins.print") as said:
             self.assertEqual(run.post(self.NOW), 0); self.assertEqual(len(u.call_args.kwargs["data"]), 500); self.assertEqual(p.call_args_list[2].kwargs["json"]["status"]["privacyStatus"], "public")
             self.assertEqual(run.post(self.NOW + timedelta(hours=3)), 0); self.assertEqual(u.call_count, 3); self.assertNotIn("SECRET", str(said.call_args_list)); self.assertNotIn("TOKEN", str(said.call_args_list))
-        self.assertEqual(run.load("posted.json", [])[0]["video"], "https://youtu.be/V1"); self.assertIn("Our World in Data", run.describe(ep, t)); print(run.load("posted.json", [])[0]["text"]); self.assertIn("https://youtu.be/V1", run.load("posted.json", [])[0]["text"])
+        self.assertEqual(run.load("posted.json", [])[0]["video"], "https://youtu.be/V1"); self.assertIn("Our World in Data", run.describe(ep, t)); x = run.load("posted.json", [])[0]["x"]; self.assertNotIn("http", x); self.assertLessEqual(len(x), 270); page = run.x_page(); self.assertIn("releases/download/videos/V1.mp4", page); self.assertIn("x.com/intent/post?text=", page); self.assertIn("https://youtu.be/V1", run.load("posted.json", [])[0]["text"])
+
+    def test_words_for_x_fit_and_hold_no_link(self):
+        for t in run.load("topics.json", []):
+            for k in run.KINDS:
+                x = run.for_x({"title": ("Guess the country! " if k == "mystery" else "") + t["ask"], "kind": k}, t); self.assertLessEqual(len(x), 270, t["id"]); self.assertNotIn("http", x); self.assertNotIn(".com", x)
 
     def test_off_means_off(self):
         with mock.patch.dict(os.environ, {**self.ENV, "YOUTUBE": ""}), mock.patch.object(run, "make") as m: self.assertEqual(run.post(self.NOW), 0); m.assert_not_called()

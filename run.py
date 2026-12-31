@@ -8,11 +8,13 @@ from __future__ import annotations
 import json, os, sys, time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 import requests
 import data, story
 from data import Hold
 
 HERE = Path(__file__).parent
+REPO = "Nishani53/21st-century-stats"
 KINDS = ["race", "mystery", "duel"]
 LINK = {"wb": "https://data.worldbank.org/indicator/{}", "owid": "https://ourworldindata.org/grapher/{}", "energy": "https://github.com/owid/energy-data", "football": "https://github.com/martj42/international_results"}
 TAGS = {"nature": "#nature #forest", "energy": "#energy #climate", "people": "#people #world", "tech": "#technology #internet", "money": "#economy #economics", "food": "#food #farming", "sport": "#football #worldcup"}
@@ -52,9 +54,24 @@ def describe(ep: dict, t: dict) -> str:
 
 
 def for_facebook(ep: dict, t: dict, link: str) -> str:
-    """The words for The Better Nepal, which shares the video one day later."""
-    return "\n\n".join([f"📊 {ep['title']}", ("Watch to the end for the answer! " if ep["kind"] == "mystery" else "") + f"{t['next']} 👇", "With love from Nepal 🇳🇵",
-                        f"#Data #DidYouKnow {' '.join('#' + w[1:].capitalize() for w in TAGS[t['cat']].split())} #TheBetterNepal #Nepal", f"Source: {t['by']}\nVideo: 21st Century Stats, {link}"])
+    """The words for The Better Nepal, which shares the video one day later. The source is shown in the video."""
+    tags = " ".join("#" + w[1:].capitalize() for w in TAGS[t["cat"]].split()[:1])
+    return f"📊 {ep['title']}\n\n{t['next']} 👇\n\nWith love from Nepal 🇳🇵\n#Data {tags} #TheBetterNepal\n\n▶️ More on YouTube: {link}"
+
+
+def for_x(ep: dict, t: dict) -> str:
+    """The words for X. Never a link in here."""
+    hint = {"mystery": "One country is hidden. Can you find it before the end?", "duel": "Same start, very different ending.", "race": "Make your guess before the end."}[ep["kind"]]
+    return f"{ep['title']} 📊\n\n{hint}\n\n{t['next']}\n\n#Data {TAGS[t['cat']].split()[0]}"
+
+
+def x_page() -> str:
+    """The page with the newest videos: download, copy, post."""
+    out = ["**How to post on X:** 1. Download the video. 2. Tap **Open X with the words ready** (or copy the words). 3. Add the video and post.\n"]
+    for v in [v for v in reversed(load("posted.json", [])) if v.get("privacy") == "public" and v.get("x")][:8]:
+        vid = v["video"].rsplit("/", 1)[-1]
+        out.append(f"## {v['title']}\n{datetime.fromisoformat(v['time']):%B %-d, %Y}\n\n⬇️ **[Download the video](https://github.com/{REPO}/releases/download/videos/{vid}.mp4)**\n\n🐦 **[Open X with the words ready](https://x.com/intent/post?text={quote(v['x'], safe='')})**\n\n```text\n{v['x']}\n```\n")
+    return "\n".join(out)
 
 
 # ---------- YouTube ----------
@@ -144,7 +161,7 @@ def post(now: datetime, privacy: str = "") -> int:
     token()                                                # do the keys work? ask before the long work
     ep, t, n = make("", "", now.date(), [d for d in done if d["privacy"] == "public"])
     vid = upload(HERE / "video.mp4", ep["title"], describe(ep, t), ["statistics", "data", "countries", "world", t["cat"], "nepal"], mode, HERE / "cover.jpg")
-    save("posted.json", done + [{"time": now.isoformat(timespec="seconds"), "id": ep["id"], "kind": ep["kind"], "cat": ep["cat"], "winner": ep["top"][0], "title": ep["title"], "video": f"https://youtu.be/{vid}", "privacy": mode, "seconds": round(n), "text": for_facebook(ep, t, f"https://youtu.be/{vid}")}])
+    save("posted.json", done + [{"time": now.isoformat(timespec="seconds"), "id": ep["id"], "kind": ep["kind"], "cat": ep["cat"], "winner": ep["top"][0], "title": ep["title"], "video": f"https://youtu.be/{vid}", "privacy": mode, "seconds": round(n), "text": for_facebook(ep, t, f"https://youtu.be/{vid}"), "x": for_x(ep, t)}])
     print(f"Uploaded ({mode}): {ep['title']} https://youtu.be/{vid}")
     return 0
 
@@ -153,5 +170,6 @@ if __name__ == "__main__":
     a = sys.argv[1:] + ["", "", ""]; now = datetime.now(timezone.utc)
     if a[0] == "check": sys.exit(check(now.date()))
     if a[0] == "preview": e, _, n = make(a[1], a[2], now.date(), load("posted.json", [])); print(f"video.mp4, {n:.0f} seconds"); sys.exit(0)
+    if a[0] == "xpage": print(x_page()); sys.exit(0)
     if a[0] == "post": sys.exit(post(now, a[1]))
     print(__doc__)
