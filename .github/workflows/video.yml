@@ -92,7 +92,7 @@ jobs:
           git commit -m "Weekly videos: $WHAT"
           for i in 1 2 3; do git push && exit 0; git pull --rebase || true; sleep 10; done
           exit 1
-      - name: A copy for The Better Nepal
+      - name: A copy for The Better Nepal and for X
         if: env.WHAT == 'post' || env.WHAT == 'public'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -103,6 +103,8 @@ jobs:
           gh release view videos -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create videos -R "$GITHUB_REPOSITORY" --title "Videos" --notes "A copy of every public video."
           cp video.mp4 "./$id.mp4"
           gh release upload videos "./$id.mp4" --clobber -R "$GITHUB_REPOSITORY"
+          python run.py xpage > notes.md
+          gh release edit videos --title "Videos for X" --notes-file notes.md -R "$GITHUB_REPOSITORY"
       - name: Keep the schedule alive
         continue-on-error: true
         env:
