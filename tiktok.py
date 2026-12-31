@@ -82,11 +82,31 @@ def send(mp4: Path, org: str) -> str:
     stop("Buffer needed too long to prepare the video.")
 
 
+def find(org: str, ch: str, me: dict) -> dict | None:
+    """Did Buffer make this post, even if its answer never came?"""
+    q = "{ posts(input: {organizationId: %s, sort: [{ field: createdAt, direction: desc }], filter: {channelIds: [%s]}}) { edges { node { id text status createdAt externalLink } } } }" % (json.dumps(org), json.dumps(ch))
+    for e in ask(q)["posts"]["edges"]:
+        p = e["node"]
+        if (p.get("text") or "").startswith(me["title"]) and when(p["createdAt"]) >= when(me["time"]) - timedelta(minutes=1): return p
+    return None
+
+
+def recheck(done: list, org: str, ch: str):
+    """Put right what was not clear in an earlier run."""
+    for d in done:
+        if d["status"] == "sent": continue
+        try: p = find(org, ch, d)
+        except (SystemExit, requests.RequestException) as e: print("  could not look:", e); return
+        if p and p["status"] in ("sent", "error"):
+            d["status"], d["buffer"], d["link"] = p["status"], p["id"], p.get("externalLink") or ""; save(done)
+            if p["status"] == "sent": d.pop("problem", None); save(done); print("already on TikTok:", d["title"], d["link"])
+
+
 def publish(ch: str, asset: str, text: str) -> tuple[str, str]:
-    """(id, problem). Asked once only: a second try could make a second post."""
+    """(id, problem). Asked once only: a second try could make a second post. It goes out 3 minutes later, so Buffer can answer at once."""
     q = "mutation P($input: CreatePostInput!) { createPost(input: $input) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } } }"
     # The voice is made by a computer, so TikTok's label for AI is switched on.
-    r = ask(q, {"input": {"text": text, "channelId": ch, "schedulingType": "automatic", "mode": "shareNow", "assets": [{"video": {"id": asset}}], "metadata": {"tiktok": {"isAiGenerated": True}}}}, tries=1)["createPost"]
+    r = ask(q, {"input": {"text": text, "channelId": ch, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": (datetime.now(timezone.utc) + timedelta(minutes=3)).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "assets": [{"video": {"id": asset}}], "metadata": {"tiktok": {"isAiGenerated": True}}}}, tries=1)["createPost"]
     return (r["post"]["id"], "") if r.get("post") else ("", r.get("message") or r["__typename"])
 
 
@@ -136,11 +156,10 @@ def words(v: dict) -> str:
 
 def main(what: str) -> int:
     now = datetime.now(timezone.utc); done = load("tiktok.json")
-    if what == "auto" and (os.environ.get("TIKTOK", "").strip().lower() == "off" or not any(d["status"] == "sent" for d in done)):
+    if what == "auto" and (os.environ.get("TIKTOK", "").strip().lower() == "off" or not done):
         print("The automatic posts start after a first video went up with \"post\"."); return 0
-    line = waiting(done, now)
-    if what == "auto" and not line: print("Everything is on TikTok already."); return 0
-    org, ch = channel(); print("TikTok account:", ch["name"])
+    if what == "auto" and not waiting(done, now) and all(d["status"] == "sent" for d in done): print("Everything is on TikTok already."); return 0
+    org, ch = channel(); print("TikTok account:", ch["name"]); recheck(done, org, ch["id"]); line = waiting(done, now)
     for v, f in line:
         if not public(v): print("waiting until it is public on YouTube:", v["title"]); continue
         mp4 = fetch(v, f)
@@ -150,7 +169,12 @@ def main(what: str) -> int:
         asset = send(mp4, org); print("the file is at Buffer")
         old = next((d for d in done if d["video"] == key(v)), None); me = {"video": key(v), "title": v["title"], "time": now.isoformat(timespec="seconds"), "status": "unknown", "tries": (old or {}).get("tries", 0) + 1}
         done = [d for d in done if d is not old] + [me]; save(done)            # written down first: never the same video twice
-        pid, bad = publish(ch["id"], asset, words(v))
+        try: pid, bad = publish(ch["id"], asset, words(v))
+        except (SystemExit, requests.RequestException) as e:
+            print("no clear answer, looking for the post:", e); pid, bad = "", str(e).replace("::error::", "")
+            for _ in range(6):
+                time.sleep(20); p = find(org, ch["id"], me)
+                if p: pid, bad = p["id"], ""; break
         if pid: me["buffer"] = pid; save(done); me["status"], me["link"], bad = follow(pid)
         else: me["status"] = "error"
         if bad: me["problem"] = bad[:300]
