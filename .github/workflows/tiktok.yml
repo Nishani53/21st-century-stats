@@ -1,0 +1,64 @@
+name: TikTok
+
+# After every new video, and once a day: puts one video on TikTok, if it is public on YouTube and not on TikTok yet.
+# It starts by itself only after the first video went up with "Run workflow", "post".
+# To stop it: Settings, Secrets and variables, Actions, Variables: TIKTOK = off
+on:
+  workflow_run:
+    workflows: ["Weekly videos", "Long videos"]
+    types: [completed]
+  schedule:
+    - cron: "41 15 * * *"
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "What should I do?"
+        type: choice
+        options: [post, check]
+        default: post
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: tiktok
+  cancel-in-progress: false
+
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WHAT: ${{ github.event_name == 'workflow_dispatch' && inputs.what || 'auto' }}
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Work
+        env:
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          TIKTOK: ${{ vars.TIKTOK }}
+        run: python tiktok.py "$WHAT"
+      - name: Save
+        if: always()
+        run: |
+          [ -e tiktok.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tiktok.json
+          git diff --cached --quiet && exit 0
+          git commit -m "TikTok: $WHAT"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase || true; sleep 10; done
+          exit 1
+      - name: Keep the schedule alive
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable tiktok.yml -R "$GITHUB_REPOSITORY"
