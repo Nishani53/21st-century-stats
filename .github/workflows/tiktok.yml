@@ -46,6 +46,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TIKTOK: ${{ vars.TIKTOK }}
         run: python tiktok.py "$WHAT"
+      - name: A copy of the long videos for The Better Nepal
+        if: always() && env.WHAT != 'check'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tiktok.py copy
       - name: Save
         if: always()
         run: |
