@@ -1,4 +1,4 @@
-"""The long video, twice a month: one country, its twin in time, and what happened next. Horizontal, about five minutes.
+"""The long video, three times a month: one country, its twin in time, and what happened next. Horizontal, about five minutes.
 Every number comes from the World Bank file of the Time Twin project (github.com/Nishani53/time-twin). Every sentence is filled in by code.
 
 python long.py preview np      make long.mp4 for Nepal (np), nothing is uploaded
@@ -596,7 +596,7 @@ def main(a) -> int:
         import run
         mode = os.environ.get("LONG", "").strip().lower() or "private"; mode = "public" if mode == "on" else mode; now = datetime.now(timezone.utc)
         if mode not in ("public", "private", "unlisted"): print("LONG is off. Nothing to do."); return 0
-        if not a[1] and done and now - datetime.fromisoformat(done[-1]["time"]) < timedelta(days=10): print("The long video of this half month is already up."); return 0
+        if not a[1] and done and now - datetime.fromisoformat(done[-1]["time"]) < timedelta(days=7): print("This long video is already up."); return 0
         run.token(); ep = make(a[1] or order(past)[0], len(done) + 1, str(HERE / "long.mp4")); vid = run.upload(HERE / "long.mp4", ep["title"], describe(ep), ["statistics", "data", "history", N[ep["c"]], N[ep["k"]], "time twin", "world bank"], mode, HERE / "long-cover.jpg")
         (HERE / "long.json").write_text(json.dumps(done + [dict(time=now.isoformat(timespec="seconds"), country=ep["c"], twin=ep["k"], year=ep["y"], title=ep["title"], video=f"https://youtu.be/{vid}", privacy=mode, seconds=round(ep["total"]))], indent=1, ensure_ascii=False) + "\n", encoding="utf-8"); print(f"Uploaded ({mode}): {ep['title']} https://youtu.be/{vid}"); return 0
     print(__doc__); return 1
