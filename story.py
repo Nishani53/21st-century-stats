@@ -45,7 +45,7 @@ def year(y: int) -> str:
 
 
 def speech(s: str) -> str:
-    s = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)( trillion| billion| million)?", lambda m: f"{m[1]}{m[2] or ''} dollars", s)
+    s = re.sub(r"\$(\d+(?:,\d{3})*(?:\.\d+)?)( trillion| billion| million)?", lambda m: f"{m[1]}{m[2] or ''} dollars", s)
     s = re.sub(r"(?<![\d.,$])(1[89]\d\d|20\d\d)(?!\d|%|,\d|\.\d)", lambda m: year(int(m[1])), s)
     s = re.sub(r"(\d),(?=\d{3})", r"\1", s).replace("%", " percent")
     return s.replace("Türkiye", "Turkiye").replace("UAE", "U A E").replace("DR Congo", "D R Congo").replace("Rep.", "Republic").replace("...", ",")

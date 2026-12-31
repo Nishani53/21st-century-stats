@@ -1,0 +1,231 @@
+np|Phewa Lake and Annapurna|The Annapurna range from Pokhara.jpg
+np|Machapuchare|Machapuchare (22,956 ft) (6345083112).jpg
+np|Mount Everest|Everest, Himalayas.jpg
+np|Annapurna|Pokhara, Annapurna Himal, Nepal.jpg
+vn|Ha Long Bay|Ha Long Bay, Vietnam3.jpg
+vn|Rice terraces of Mu Cang Chai|Terraces in Che Cu Nha commune, Mu Cang Chai (Unsplash).jpg
+vn|Trang An|Trang An Landscape Complex, Ninh Binh Province, Vietnam, 20240202 1433 5283.jpg
+cn|Great Wall of China|Great Wall At Simatai, Beijing (149190689).jpg
+cn|Li River|Li River, Yongshuo, Guilin, China (18751558398).jpg
+cn|Zhangjiajie|Zhangjiajie National Forest Park 38023-Zhangjiajie (48757574461).jpg
+in|Taj Mahal|Taj Mahal Agra India 2025 28.jpg
+in|Kerala Backwaters|Kerala backwaters, Houseboat 2, India.jpg
+in|Hampi|Hampi, India, Temple on top of Matanga Hill.jpg
+lk|Sigiriya|Sigiriya Lion Rock Aerial (175658393).jpeg
+lk|Tea country|Sri Lanka, Tea plantations near Nuwara Eliya.jpg
+lk|Ella|Ella Gap (Valley), Sri Lanka.jpg
+ph|El Nido, Palawan|Island lagoon in Bacuit Bay, El Nido, Palawan, Philippines.jpg
+ph|Mayon Volcano|Drone Shot of Mayon Volcano.jpg
+ph|Chocolate Hills|Bohol Hills, Chocolate Hills, Philippines.jpg
+ph|Rice terraces of Hapao|Hungduan, Hapao rice terraces - Flickr.jpg
+th|Phi Phi Islands|Maya Bay, Koh Phi Phi, Krabi, Thailand.jpg
+th|Ayutthaya|Sunset at Wat Chaiwatthanaram, Ayutthaya, Thailand.jpg
+th|Phang Nga Bay|Phang Nga Bay, Koh Tapu, Thailand.jpg
+ke|Amboseli|Amboseli National Park and Mt. Kilimanjaro.jpg
+ke|Maasai Mara|African Bush Elephants, Maasai Mara (30502862557).jpg
+ke|Lake Nakuru|Flamingos in Lake Nakuru.jpg
+et|Simien Mountains|Simienské hory.jpg
+et|Blue Nile Falls|Blue Nile Falls (6).jpg
+et|Dallol|Dallol-2001.jpg
+id|Borobudur|Borobudur Indonesia 2.jpg
+id|Mount Bromo|Mount Bromo closeup on sunrise 3.jpg
+id|Raja Ampat|Raja Ampat by Max Mossler.jpg
+mx|Chichen Itza|Chichen Itza, El Castillo (14366170794).jpg
+mx|Guanajuato|Panorama Guanajuato Atardecer.jpg
+mx|Copper Canyon|Barrancas del Cobre - panoramio.jpg
+bd|Tea gardens of Sylhet|Tea Garden near Srimangal, Sylhet, Bangladesh.jpg
+bd|Cox's Bazar|Sunsets of Cox's Bazar (139046231).jpg
+gh|Kakum canopy walk|Canopy walkway at Kakum National Park 2025.jpg
+gh|Elephants of Ghana|Elefant Ghana.jpg
+gh|Cape Coast|Ghana Cape Coast 02.jpg
+br|Rio de Janeiro|Rio skyline and Cristo Redentor from Sugarloaf Mountain, Brazil.jpg
+br|Iguaçu Falls|Iguaçu Falls (15312148543).jpg
+br|Lençóis Maranhenses|Lençóis Maranhenses in northeastern Brazil.jpg
+eg|Pyramids of Giza|Giza Pyramids Egypt Camels Desert Landscape Photo by Ludovic Delot Bravo.jpg
+eg|The Nile at Aswan|Aswan Nile R17.jpg
+eg|Karnak|Karnak Tempel 02.jpg
+pl|Tatra Mountains|Morskie Oko o poranku.jpg
+pl|Malbork Castle|2016-08 Malbork (64).jpg
+pt|Algarve|Marinha beach - Algarve (16307543387).jpg
+pt|Porto|View of Porto old town from Cais de Gaia with Porto Cathedral, 20250605 1623 9881.jpg
+pt|Lisbon|Alfama, Lisbon, Portugal July 2021 - Tram.jpg
+tz|Mount Kilimanjaro|Mount Kilimanjaro 2007.jpg
+tz|Serengeti|Serengeti - plains.jpg
+tz|Zanzibar|Nungwi,Zanzibar - panoramio.jpg
+ma|Aït Benhaddou|Ait Benhaddou Qsar (588071549).jpg
+ma|Chefchaouen|Morocco - View of Chefchaouen.jpg
+ma|Sahara at Merzouga|Merzouga desert.jpg
+tr|Cappadocia|Balloons At Cappadocia (58997524).jpeg
+tr|Pamukkale|Travertine Terraces at Pamukkale - 2014.10 - panoramio.jpg
+tr|Ephesus|Library of Celsus - Ancient City of Ephesus, Selçuk, Turkey.jpg
+pe|Machu Picchu|Machu Picchu - Tinou Bao.jpg
+pe|Rainbow Mountain|Vinicunca, Rainbow Mountain.jpg
+pe|Huacachina|Oasis Huacachina.JPG
+za|Table Mountain|Table Mountain DanieVDM.jpg
+za|Kruger National Park|Kruger National Park, Part I - Kruger3647.jpg
+za|Blyde River Canyon|Blyde River Canyon, Mpumalanga, South Africa (20329912439).jpg
+ng|Zuma Rock|Zuma Rock - 2.jpg
+co|Caño Cristales|CAÑO CRISTALES – LOS OCHOS 01.jpg
+co|Cocora Valley|Paisaje Valle del Cocora.jpg
+co|Cartagena|Downtown Cartagena architecture (4626212861).jpg
+ug|Murchison Falls|Murchison Falls - by sarahemcc.jpg
+ug|Lake Bunyonyi|Lake Bunyonyi (181091035).jpg
+pk|Hunza Valley|Hunza Valley from Eagle Point.jpg
+pk|Sadpara Lake|Sadpara Lake Skardu Pakistan Beautiful View.jpg
+pk|Marble Peak, Karakoram|Marble Peak.jpg
+my|Mount Kinabalu|Pandangan Gunung Kinabalu dari puncak ketika Subuh bj.jpg
+my|Kuala Lumpur|The Twins SE Asia 2019 (49171985716).jpg
+my|Langkawi|Langkawi 006.jpg
+cl|Torres del Paine|A view towards Torres Del Paine.jpg
+cl|Easter Island|Moai on Rapa Nui after they were stood back up.jpg
+cl|Atacama Desert|Valle de la Luna (dsc 0218-cc).tiff
+us|Grand Canyon|Grand Canyon YGM.jpg
+us|Yosemite Valley|Winter Morning Sunrise Tunnel View Yosemite Valley - Yosemite National Park (5763418254).jpg
+us|New York City|Manhattan skyline from Upper New York Bay, 20231001 1041 0889.jpg
+jp|Mount Fuji|Lake Kawaguchiko Sakura Mount Fuji 4.JPG
+jp|Himeji Castle|Himeji Castle The Keep Towers.jpg
+jp|Shirakawa-go|Ogi Shirakawa-gō, Gifu, Japan.jpg
+kr|Gyeongbokgung Palace|Gyeongbokgung Palace at Night.jpg
+kr|Seongsan Ilchulbong, Jeju|Seongsan Ilchulbong, Jeju Island.jpg
+kr|Seoraksan|Seoraksan 1.jpg
+gb|Stonehenge|Stonehenge2007 07 30.jpg
+gb|Lake District|Derwentwater Friars' Crag Lake District 2022 01.jpg
+gb|Edinburgh Castle|Edinburgh castle (42114742171).jpg
+de|Neuschwanstein|Neuschwanstein Castle, Germany, 20250501 1643 8443.jpg
+fr|Mont Saint-Michel|Mont-Saint-Michel Abbey 1.jpg
+it|Colosseum|Rom (IT), Kolosseum -- 2024 -- 0610.jpg
+it|Cinque Terre|Le cinque terre - Manarola - Dicembre 2017.jpg
+es|Ronda|Puente Nuevo de Ronda.jpg
+es|Alhambra|Patio de los Arrayanes detail Alhambra Granada Spain.jpg
+al|Albanian Alps|2024-10-14 Theth River.jpg
+al|Berat|Berat, Albania, October 2022.jpg
+ao|Kalandula Falls|Kalandula waterfalls of the Lucala-River in Malange, Angola.JPG
+ar|Mount Fitz Roy|Cerro Fitz Roy 3,375m Laguna Capri Sendero al Fitz Roy Chalten Argentina - panoramio.jpg
+ar|Glacier ice in Patagonia|Glacial iceberg in Argentina.jpg
+at|Hallstatt|UNESCO, AUSTRIA-HALLSTATT - panoramio (2).jpg
+au|Uluru|Uluru (38828816745).jpg
+au|Sydney Harbour|Sydney harbour bridge new south wales.jpg
+az|Maiden Tower, Baku|Maiden Tower was a fort as well as a light house (36672470950).jpg
+ba|Jajce|Jajce vodopad.jpg
+ba|Mostar|View from the Mostar Bridge upstream (4060848074).jpg
+bb|Bathsheba|Bathsheba, Barbados - panoramio.jpg
+be|Bruges|Brugge Langerei R02.jpg
+be|Ghent|Gent - Graslei (48188742932).jpg
+bg|Seven Rila Lakes|Bliznaka rila lake.jpg
+bi|Lake Tanganyika|Lake Tanganyika - Flickr - Dave Proffer.jpg
+bj|Ganvié|People of Ganvié (Benin 2013).jpg
+bo|Salar de Uyuni|Bolivia - Salar de Uyuni 01.jpg
+bt|Punakha Dzong|Bhutan - Pungthan Dechen Dzong, Punakha (6577490595).jpg
+bw|Okavango Delta|Dusk over Okavango.jpg
+bz|Great Blue Hole|Belize Blue Hole (TMP) (16912331906).jpg
+bz|Caye Caulker|Caye Caulker Belize aerial (20688990128).jpg
+ca|Moraine Lake|Moraine Lake 17092005.jpg
+cf|Dzanga-Sangha|African elephant, Dzanga Sangha, Central African Republic (18322370163).jpg
+ch|Matterhorn|Alps of Switzerland Matterhorn (23979169808).jpg
+ci|Grand-Bassam|Grand Bassam beach (32581952484).jpg
+cm|Mount Cameroon|Mont-Cameroun (cropped).jpg
+cr|Arenal Volcano|Arenal Volcano (8488590923).jpg
+cy|Petra tou Romiou|Sunrise at Petra Tou Romiou (14093310955).jpg
+cz|Prague|2022-12-23 Charles Bridge, Prague.jpg
+cz|Český Krumlov|Český Krumlov Castle, Czechia, 20250504 1248 8849.jpg
+dk|Nyhavn|Nyhavn Copenhagen 2014 10.jpg
+do|Playa Bonita|Playa Bonita Beach, Las Terrenas, Samana Peninsula, Dominican Republic (52757385491).jpg
+dz|Tassili n'Ajjer|Tassili Desert Algeria.jpg
+ec|Cotopaxi|Volcán Cotopaxi, Ecuador.JPG
+ec|Galápagos Islands|Bartolome Island, Galapagos (50122421803).jpg
+ee|Tallinn|View of Tallinn old town (1).jpg
+er|Asmara|Medebar Market, Asmara.jpg
+fi|Koli and Lake Pielinen|Koli 14052011 10.JPG
+fj|Nacula Island|Nacula beach oarsman.JPG
+gd|Grand Anse|Grand Anse Beach Grenada.jpg
+ge|Tbilisi|Narikala Fortress and Abanotubani neighborhood, Tbilisi -2.jpg
+ge|Ushguli|Ushguli - 55381338814.jpg
+gm|Mangroves of Makasutu|Sunrise reflections over the mangroves, Makasutu, The Gambia - 2012.jpg
+gr|Santorini|Oia, Santorini, Greece - panoramio (34).jpg
+gr|Acropolis of Athens|Erechtheum Acropolis Athens.jpg
+gt|Tikal|Building in Tikal 2023-04-01 03.jpg
+gt|Lake Atitlán|Lake Atitlan, Volcan Tolimán and Volcan Atitlán.jpg
+gw|Rice fields|Gvineja Bisau.jpg
+gy|Kaieteur Falls|Kaieteur Falls Aerial 02.jpg
+hn|Roatán|Roatan, Honduras (27086502134).jpg
+hr|Plitvice Lakes|Plitvice Lakes National Park (2).jpg
+hr|Dubrovnik|Dubrovnik (53325263634).jpg
+ht|Citadelle Laferrière|The Citadelle Laferrière, Haiti (7761638618).jpg
+hu|Budapest|Hungarian Parliament Building 2023-9.jpg
+ie|Cliffs of Moher|Cliffs of Moher on 9 June 2004.jpg
+is|Kirkjufell|Kirkjufell with its reflection.jpg
+is|Skógafoss|Skogafoss in winter.jpg
+jm|Negril|Jamaica, Negril, Bloody Bay 2013 (8488947867).jpg
+jo|Petra|Al Khazneh (The Treasury) - Petra, Jordan - 14 Oct. 2009.jpg
+jo|Wadi Rum|Wadi Rum, Jordan, Infinite spaces of Wadi Rum.jpg
+kg|Song-Kul|Song-Kul, Kyrgyzstan (30709627198).jpg
+kh|Angkor Wat|Angkor (I).jpg
+ki|South Tarawa|South Tarawa from the air.jpg
+km|Mitsamiouli Beach|Coconut trees at Mitsamiouli beach Comoros 2.jpg
+kz|Kolsai Lakes|Kolsay Lake.jpeg
+kz|Charyn Canyon|Charyn Canyon kazakhstan.jpg
+la|Kuang Si Falls|Kuang Si Waterfall - 53893219118.jpg
+lb|Baalbek|Lebanon, Baalbek, Corinthian capitals in Baalbek, Ancient Roman columns.jpg
+lc|The Pitons|Petit Piton, Soufriere District, Saint Lucia.jpg
+lr|The coast of Liberia|Liberia, Africa - panoramio (79).jpg
+ls|Maletsunyane Falls|Maletsunyanefalls.JPG
+lt|Trakai Castle|Trakai castle - panoramio.jpg
+lv|Riga|Riga Old Town - panoramio (1).jpg
+md|Orheiul Vechi|Orheiul Vechi overview (182400783).jpg
+mg|Avenue of the Baobabs|Baobab Avenue Morondava Madagascar - panoramio.jpg
+mk|Lake Ohrid|Lake Ohrid and Ancient Theatre of Ohrid, North Macedonia, 2022-08-29.jpg
+mn|Sand dunes of Mongolia|Mongolia (35427009881).jpg
+mr|Dunes near Chinguetti|Sand dunes near Chinguetti, Mauritania (31807144957).jpg
+mu|Le Morne|Le Morne Peninsula in Mauritius (53697779236).jpg
+mu|Chamarel Falls|Chamarel Falls - 4.jpg
+mw|Lake Malawi|Lake malawi national park.jpg
+mz|Island of Mozambique|Island of Mozambique boats.jpg
+na|Deadvlei|Namib Desert, Deadvlei, Sossusvlei.jpg
+ne|Niger River, Niamey|Niamey, Niger (5144171849).jpg
+ni|Ometepe|Nicaragua Ometepe Concepción 15.jpg
+ni|Granada|Hotel Dario, Granada, Nicaragua (181123395).jpg
+nl|Kinderdijk|Kinderdijk Holland.jpg
+no|Lofoten|Lofoten - panoramio (1).jpg
+no|Geirangerfjord|Stranda Geirangerfjord lub 2025-07-29 img06.jpg
+nz|Milford Sound|Milford Sound and Sinbad Gully -New Zealand-9Jan2009.jpg
+om|Jebel Akhdar|Sunrise on Jebel Akhdar, Oman (36646580840).jpg
+om|Wadi Shab|Wadi Shab, Tiwi, Oman (4324947992).jpg
+pa|Panama City|Casco Viejo, Panama City, Panama 20250129230809.jpg
+pa|San Blas Islands|Holandes Cayes - San Blas Islands - Panama - panoramio.jpg
+pg|Volcanoes of Rabaul|Turanguna and Kombiu.jpg
+py|Ruins of Trinidad|La Santísima Trinidad de Paraná - Church ruins.jpg
+ro|Bran Castle|Bran castle (47626731362).jpg
+ro|Transfăgărășan|Transfagarasan to Cartisoara - Transfagarasan spre Cartisoara - panoramio.jpg
+rs|Belgrade Fortress|Belgrade Fortress - panoramio (1).jpg
+rw|Lake Kivu|Sunset of Lake Kivu on Kivu belt.jpg
+rw|Hills of Kinigi|Kinigi, Ruanda (32445249318).jpg
+sa|Hegra|Madain Saleh (6730299351).jpg
+sc|La Digue|Anse Source d'Argent - panoramio.jpg
+se|Stockholm|Skeppsbrokajen Gamla Stan from Skeppsholmen Stockholm 2016 01.jpg
+sg|Marina Bay|Marina-bay-at night singapore-May 1 2009.jpg
+si|Lake Bled|Bled Island and Bled Castle, Slovenia, 20240504 0908 8342.jpg
+sk|High Tatras|Štrbské Pleso 20141026 162020.jpg
+sk|Spiš Castle|Spiš Castle (20972529914).jpg
+sl|Beach in Freetown|Beach in Freetown, Sierra Leone (14176784751).jpg
+sn|The Pink Lake|LacRose3.jpg
+sn|Sunset over Dakar|Gorée 2024 - coucher de soleil sur Dakar - 25.jpg
+sv|Izalco Volcano|Volcán de Izalco JR2.jpg
+sv|Lake Coatepeque|Coatepeque Vista1.jpg
+sz|Countryside of Eswatini|Swaziland (33532852281).jpg
+td|Ennedi|Ourini Arch at sunset, Ennedi, Chad (40598172781).jpg
+tg|Kpimé Falls|Cascade de Kpimé à Kpalimé 02.jpg
+tj|Pamir Mountains|Pamir Mountains panorama.jpg
+tj|Iskanderkul|Озеро Искандеркуль 02.jpg
+tl|Areia Branca Beach|Areia Branca Dili Timor Leste 2.jpg
+tm|Darvaza crater|Darvaza Gas Crater (42435082502).jpg
+tn|El Djem|The Roman Amphitheatre at el-Djem (IX) (5617770198).jpg
+tn|Sidi Bou Said|Sidi Bou Said, Tunisia, 19 March 2018 DSC 8004.jpg
+tt|Pigeon Point|Pigeon Point Tobago fr Water.jpg
+uy|Colonia del Sacramento|Uruguay - Colonia del Sacramento 03.jpg
+uz|Registan, Samarkand|Samarkand, Registan, Ulugbek Medressa (6238565020).jpg
+uz|Khiva|Khiva - 28665925104.jpg
+vc|Tobago Cays|TobagoCaysAerial.jpg
+vu|Erakor Beach|Erakor Beach, Efate, Vanuatu, 2 June 2006 - Flickr - PhillipC.jpg
+ws|Lalomanu Beach|West on Lalomanu beach Taufua Beach Fales Samoa.jpg
+zm|Victoria Falls|Victoria Falls Zambia (33933902956).jpg
+zw|Victoria Falls|The Smoke that Thunders, Victoria Falls, Zimbabwe (14532921781).jpg
