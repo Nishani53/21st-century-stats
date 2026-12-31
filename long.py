@@ -93,7 +93,9 @@ def good(c) -> bool:
 
 def order(done: list) -> list:
     rest = sorted((c for c in WORLD.latest if c not in FIRST), key=lambda c: -WORLD.people[c])
-    return [c for c in FIRST + rest if good(c) and c not in done]
+    line = [c for c in FIRST + rest if good(c)]; last = {c: i for i, c in enumerate(done)}
+    # after every country had its video, start again with the one shown longest ago: by then it has new numbers
+    return [c for c in line if c not in last] or sorted(line, key=lambda c: last[c])
 
 def tell(c: str, seed: int = 1) -> dict:
     rnd = random.Random(seed * 1000 + sum(map(ord, c))); pick = rnd.choice
