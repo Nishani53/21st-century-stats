@@ -3,9 +3,10 @@
     python tiktok.py check     is the key good, which TikTok account, what comes next? (posts nothing)
     python tiktok.py post      post the oldest video that is not on TikTok yet (one per run)
     python tiktok.py auto      the same, but only after a first video went up with "post"
+    python tiktok.py copy      keep a copy of every public long video in the release "videos" (The Better Nepal takes it from there)
 """
 from __future__ import annotations
-import base64, io, json, os, sys, time, zipfile
+import base64, io, json, os, shutil, subprocess, sys, time, zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import requests
@@ -145,8 +146,25 @@ def fetch(v: dict, f: tuple) -> Path | None:
             if a["name"] != f[2] or a["expired"]: continue
             z = requests.get(a["archive_download_url"], headers=h, timeout=600); z.raise_for_status()
             with zipfile.ZipFile(io.BytesIO(z.content)) as box:
+                if "long-cover.jpg" in box.namelist(): (HERE / "for-cover.jpg").write_bytes(box.read("long-cover.jpg"))
                 if f[3] in box.namelist(): p = HERE / "for-tiktok.mp4"; p.write_bytes(box.read(f[3])); return p
     return None
+
+
+def copy() -> int:
+    gh = lambda *a: subprocess.run(["gh", "release", *a, "-R", REPO], capture_output=True, text=True); r = gh("view", "videos", "--json", "assets"); now = datetime.now(timezone.utc)
+    if r.returncode and gh("create", "videos", "--title", "Videos", "--notes", "A copy of every public video.").returncode: stop("The release \"videos\" could not be made.")
+    there = {a["name"] for a in json.loads(r.stdout)["assets"]} if r.returncode == 0 else set()
+    for v in load("long.json"):
+        if f"{key(v)}.mp4" in there or now - when(v["time"]) > timedelta(days=14) or not public(v): continue
+        (HERE / "for-cover.jpg").unlink(missing_ok=True); mp4 = fetch(v, FILES[1])
+        if not mp4: print("the file is not here any more:", v["title"]); continue
+        for a, b in ((HERE / "for-cover.jpg", f"{key(v)}.jpg"), (mp4, f"{key(v)}.mp4")):          # the video last: when it is there, all is there
+            if not a.exists(): continue
+            shutil.copy(a, HERE / b); q = gh("upload", "videos", str(HERE / b), "--clobber"); (HERE / b).unlink()
+            if q.returncode: stop(f"The copy was not saved: {q.stderr[:200]}")
+        print("copied:", v["title"])
+    return 0
 
 
 def words(v: dict) -> str:
@@ -186,5 +204,6 @@ def main(what: str) -> int:
 
 if __name__ == "__main__":
     a = (sys.argv[1:] or [""])[0]
+    if a == "copy": sys.exit(copy())
     if a not in ("check", "post", "auto"): print(__doc__); sys.exit(1)
     sys.exit(main(a))

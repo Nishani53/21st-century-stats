@@ -170,7 +170,7 @@ def tell(c: str, seed: int = 1) -> dict:
         add("flip", f"And it works in the other direction. Which countries today look like {A} did in the past?", n=-1, like=like, chapter=f"Who looks like {A} did?")
         for i, (_, o, yy) in enumerate(like): add("flip", f"{The(o)} today looks like {A} in {yy}." if i == 0 else f"{The(o)}, like {A} in {yy}.", n=i, like=like, gap=1.5 if has(o) else 0)
         add("flip", pick([f"For them, the story of {A} is what happened next.", f"So somewhere, {A} is the future that already happened."]), n=len(like) - 1, like=like, gap=.6)
-    add("end", "Every country has a twin in time. You can find yours for free, with the link in the description.")
+    add("end", "Every country has a twin in time, and every twin has a story.")
     add("end", "Tell me in the comments: which country should we do next?")
     title = pick([f"{N[c]} Today Looks Like {N[k]} in {y}. What Happened Next?", f"We Found {N[c]}'s Twin in Time: {N[k]}, {y}", f"If {N[c]} Were {N[k]} in {y}, This Is What Came Next"]) if seed > 1 else f"{N[c]} Today Looks Like {N[k]} in {y}. What Happened Next?"
     return dict(c=c, k=k, y=y, now=now, d=d, best=best, me=me, it=it, script=out, title=title, old=old, full=full)
@@ -519,7 +519,7 @@ def s_flip(cv, ep, g, s, u, t):
 
 def s_end(cv, ep, g, s, u, t):
     atlas(cv, -100, 10, 2120, a=.35); picture(cv, shot(ep["c"], 2), 0, 0, W, H, u + 1.2, 12, dim=.62, name=False, a=out3(u / .8)); draw_flag(cv, ep["c"], 700, 250, 110 * pop(u / .5)); draw_flag(cv, ep["k"], 1220, 250, 110 * pop((u - .15) / .5) if u > .15 else 0); arc(cv, (820, 230), (1100, 230), ease((u - .4) / .6))
-    text(cv, "Find your country's twin", W / 2, 520, 120, PAPER, "Big", "m", a=out3((u - .3) / .4)); a = out3((u - .7) / .4); L = width("nareshkhanal.com.np/time-twin", "Big", 60) + 100; box(cv, W / 2 - L / 2, 580, L, 118, 59, NOW, a); text(cv, "nareshkhanal.com.np/time-twin", W / 2, 660, 60, INK, "Big", "m", a=a)
+    text(cv, "Every country has a twin in time", W / 2, 520, 98, PAPER, "Big", "m", a=out3((u - .3) / .4)); a = out3((u - .7) / .4); L = width("21st Century Stats", "Big", 60) + 100; box(cv, W / 2 - L / 2, 580, L, 118, 59, NOW, a); text(cv, "21st Century Stats", W / 2, 660, 60, INK, "Big", "m", a=a)
     text(cv, "Which country next? Write it in the comments", W / 2, 800, 50, SOFT, at="m", a=out3((t - g["items"][-1]["t0"]) / .5))
 
 @lru_cache(None)
@@ -575,10 +575,9 @@ def describe(ep) -> str:
     stamp = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"; mark = [(0, "The question")] + [(s["t0"], s["chapter"]) for s in ep["script"] if s.get("chapter")]; keep = [mark[0]]
     for t, n in mark[1:]:
         if t - keep[-1][0] >= 10: keep.append((t, n))
-    slug = __import__("re").sub(r"[^a-z0-9]+", "-", __import__("unicodedata").normalize("NFKD", N[ep["c"]]).encode("ascii", "ignore").decode().lower()).strip("-")
-    return "\n".join([f"We compared {the(ep['c'])} with almost every country, in every year since 1960. The closest match: {the(ep['k'])} in {ep['y']}.", "", f"Find your own country's twin, free: https://nareshkhanal.com.np/time-twin/{slug}/", "", *(f"{stamp(t)} {n}" for t, n in keep), "",
+    return "\n".join([f"We compared {the(ep['c'])} with almost every country, in every year since 1960. The closest match: {the(ep['k'])} in {ep['y']}.", "", *(f"{stamp(t)} {n}" for t, n in keep), "",
         "Source: World Bank, World Development Indicators (CC BY 4.0). Income is GDP per person in US dollars of 2015, so inflation is taken out. If the newest number is missing, the last one is used, at most two years old.",
-        "Method and code: https://github.com/Nishani53/time-twin", "A twin has similar numbers. It does not have the same culture, history or future, and no country is ahead or behind.", "Map borders are simplified. The voice is made by a computer. The photos show the places in recent years, not in the year of the match.", "",
+        "A twin has similar numbers. It does not have the same culture, history or future, and no country is ahead or behind.", "Map borders are simplified. The voice is made by a computer. The photos show the places in recent years, not in the year of the match.", "",
         "Photos (cropped, with moving effects):" if any(READY.values()) else "", *(f"{q['name']}, {N[c]}: {q['by']}, {q['license']}, {q['page']}" for c, L in READY.items() for q in L), "", f"#{N[ep['c']].replace(' ', '')} #{N[ep['k']].replace(' ', '')} #data"])
 
 
