@@ -1,0 +1,64 @@
+name: Gita unpack
+
+# When a release with Gita zip files is published, this puts their posts into the folder gita/. Nothing is posted here.
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gita-unpack
+  cancel-in-progress: false
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'gita')
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Unpack
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/zips
+          for tag in $(gh release list -R "$GITHUB_REPOSITORY" --limit 50 --json tagName --jq '.[].tagName | select(startswith("gita"))'); do
+            gh release download "$tag" -R "$GITHUB_REPOSITORY" -p '*.zip' -D /tmp/zips --clobber
+          done
+          cat > /tmp/unpack.py <<'PY'
+          import re, sys, zipfile
+          from pathlib import Path
+          GOOD = re.compile(r"gita/20\d\d-\d\d-\d\d-[a-z0-9-]+/(caption\.txt|reel\.mp4|\d+\.jpg)")
+          new = 0
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              if z.testzip(): raise SystemExit(f"::error::{sys.argv[1]} is damaged. Upload it again.")
+              for i in z.infolist():
+                  m = GOOD.search(i.filename)
+                  if i.is_dir() or not m or "__MACOSX" in i.filename or m.end() != len(i.filename): continue
+                  p = Path(m.group(0))
+                  if p.exists() and p.stat().st_size == i.file_size: continue
+                  p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(z.read(i)); new += 1
+          print(sys.argv[1], "new files:", new)
+          PY
+          for f in /tmp/zips/*.zip; do
+            python /tmp/unpack.py "$f"
+            git add gita
+            git diff --cached --quiet && continue
+            git commit -qm "Gita: $(basename "$f")"
+            ok=no; for i in 1 2 3; do git push -q && { ok=yes; break; }; git pull -q --rebase || true; sleep 10; done
+            [ $ok = yes ] || { echo "::error::The files could not be saved. Run this again."; exit 1; }
+          done
+          PYTHONPATH=. python -c "
+          import gita
+          p = gita.plan(); print('posts in the folder:', len(p), 'from', p[0]['date'], 'to', p[-1]['date'])" | tee -a "$GITHUB_STEP_SUMMARY"
