@@ -1,0 +1,94 @@
+name: Happy New Year
+
+# Posts new-year.mp4 (next to this file) as a YouTube Short and on TikTok, once each. It starts by itself when this file is uploaded.
+# "Run workflow" goes on from where it stopped if something went wrong. new-year.json remembers what is up.
+# It is not written in posted.json, so the Short of Saturday comes as always.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/new-year.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: happy-new-year
+  cancel-in-progress: false
+
+jobs:
+  wish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Post
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          PYTHONUNBUFFERED: 1
+        run: |
+          cat > "$RUNNER_TEMP/wish.py" <<'PY'
+          import json, os, sys, time
+          from datetime import datetime, timezone
+          from pathlib import Path
+          sys.path.insert(0, os.getcwd())
+          import run, tiktok
+          note, film = Path("new-year.json"), Path(".github/workflows/new-year.mp4")
+          if not film.exists():
+              sys.exit("::error::new-year.mp4 is missing. Upload it next to new-year.yml.")
+          title = "The New Year Needs 25 Hours to Cross the World"
+          text = title + " 🌍\n\nKiribati is first. American Samoa and Niue are last. Where did you celebrate?\n\n{}#HappyNewYear #2027 #geography"
+          source = "Big countries light up at their first midnight. Source: IANA time zone database\n\n"
+          me = json.loads(note.read_text()) if note.exists() else {}
+          save = lambda: note.write_text(json.dumps(me, indent=1) + "\n")
+          if me.get("youtube"):
+              print("Already on YouTube:", me["youtube"])
+          else:
+              me["youtube"] = "trying"; save()
+              try:
+                  me["youtube"] = "https://youtu.be/" + run.upload(film, title, text.format(source), ["new year", "2027", "time zones", "geography", "world map"], "public", None)
+              except SystemExit as e:
+                  if "did not finish" not in str(e): me.pop("youtube")          # YouTube said no: safe to try again
+                  save(); raise
+              save(); print("On YouTube:", me["youtube"])
+          if me.get("tiktok"):
+              print("Already on TikTok:", me["tiktok"]); sys.exit(0)
+          org, ch = tiktok.channel()
+          asset = tiktok.send(film, org)
+          row = {"title": title, "time": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+          me["tiktok"] = "trying"; save()                                       # first: never the same video twice
+          words = text.format("")
+          try:
+              post, bad = tiktok.publish(ch["id"], asset, words)
+          except (SystemExit, tiktok.requests.RequestException) as e:
+              print("no clear answer, looking for the post:", e); post, bad = "", str(e)
+              for _ in range(6):
+                  time.sleep(20); p = tiktok.find(org, ch["id"], row)
+                  if p: post, bad = p["id"], ""; break
+          status, link = ("error", "")
+          if post: status, link, bad = tiktok.follow(post)
+          if status == "error":
+              me.pop("tiktok"); save(); sys.exit(f"::error::TikTok did not take it: {bad}")
+          me["tiktok"] = link or status; save(); print("On TikTok:", me["tiktok"])
+          PY
+          python "$RUNNER_TEMP/wish.py"
+      - name: Save
+        if: always()
+        run: |
+          [ -f new-year.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add new-year.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Happy New Year"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase || true; sleep 10; done
+          exit 1
