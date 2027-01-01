@@ -1,0 +1,67 @@
+name: Gita on Instagram
+
+# Every morning it looks for the next post in the folder gita/ and puts it on Instagram (@divinee_dharma) on its date.
+# It starts by itself only after the first one went up with "Run workflow", "post".
+# To stop it: Settings, Secrets and variables, Actions, Variables: GITA = off
+on:
+  schedule:
+    - cron: "23 14 * * *"
+    - cron: "53 17 * * *"
+    - cron: "37 22 * * *"
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "What should I do?"
+        type: choice
+        options: [check, post]
+        default: check
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+concurrency:
+  group: gita
+  cancel-in-progress: false
+
+jobs:
+  gita:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      WHAT: ${{ github.event_name == 'workflow_dispatch' && inputs.what || 'auto' }}
+      PYTHONUNBUFFERED: 1
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Work
+        id: work
+        env:
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          GITA: ${{ vars.GITA }}
+        run: GITHUB_SHA=$(git rev-parse HEAD) python gita.py "$WHAT"
+      - name: Save
+        if: always()
+        run: |
+          [ -e gita.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gita.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Gita: $WHAT"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase || true; sleep 10; done
+          exit 1
+      - name: Say when new posts are needed
+        if: steps.work.outputs.left == '3'
+        continue-on-error: true
+        run: gh issue create -R "$GITHUB_REPOSITORY" --assignee "$GITHUB_REPOSITORY_OWNER" --title "Only 3 Gita posts are left" --body "Time to ask for the next weeks and upload them into the folder gita."
+      - name: Keep the schedule alive
+        continue-on-error: true
+        run: gh workflow enable gita.yml -R "$GITHUB_REPOSITORY"
