@@ -5,7 +5,7 @@
     python gita.py auto      the same, but only on or after its date, and only after a first one went up with "post"
 """
 from __future__ import annotations
-import json, os, sys, time
+import json, os, re, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -22,11 +22,20 @@ def load() -> list: return json.loads(BOOK.read_text(encoding="utf-8")) if BOOK.
 def save(done: list): BOOK.write_text(json.dumps(done, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def five(words: str) -> str:
+    """Instagram takes 5 hashtags at most. #gita goes first, because #bhagavadgita says the same."""
+    tags = re.findall(r"#\w+", words); extra = len(tags) - 5
+    for t in (["#gita"] if "#bhagavadgita" in tags and "#gita" in tags else []) + tags[::-1]:
+        if extra <= 0: break
+        words, n = re.subn(rf" ?{t}\b", "", words, count=1); extra -= n
+    return words.strip()
+
+
 def plan() -> list[dict]:
     """Every folder is one post and starts with its date: 2027-01-05-week-1-post. Inside: caption.txt, and reel.mp4 or 1.jpg, 2.jpg, ..."""
     out = []
     for d in sorted(p for p in BOX.iterdir() if p.is_dir()):
-        words = (d / "caption.txt").read_text(encoding="utf-8").strip(); reel = d / "reel.mp4"
+        words = five((d / "caption.txt").read_text(encoding="utf-8").strip()); reel = d / "reel.mp4"
         pics = sorted(d.glob("*.jpg"), key=lambda p: int(p.stem))
         if not words or len(words) > 2200 or reel.exists() == bool(pics) or len(pics) > 10: stop(f"Something is wrong in the folder {d.name}.")
         out.append({"id": d.name, "date": d.name[:10], "text": words, "reel": reel if reel.exists() else None, "pics": pics})
